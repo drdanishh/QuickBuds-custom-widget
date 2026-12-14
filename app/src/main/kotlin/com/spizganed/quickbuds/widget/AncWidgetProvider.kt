@@ -349,6 +349,19 @@ open class QuickBudsWidget(private val kind: Kind) : AppWidgetProvider() {
                 return Fit(if (wide) Shape.PAGES_M else Shape.PAGES_S, tileW = tw)
             }
             if (w <= 0 || h <= 0) return pages(kind == Kind.COMBINED)
+            // The dedicated Buds Air 7 widget: all three battery readings and three ANC actions
+            // on one surface. A 4x3 placement gives the rings and touch targets enough room.
+            if (kind == Kind.COMBINED && w >= 220f && h >= 170f) {
+                val pp = if (WidgetSettings.materialStyle(c)) 2f else if (WidgetSettings.nothingStyle(c)) 4f else 6f
+                val gap = 5f
+                val iw = w - 2 * g.side
+                val ih = h - 2 * g.vert
+                fun num(d: Float) = (d * 0.3f).coerceIn(13f, 36f)
+                fun unitH(d: Float) = d + 2f + num(d) * 1.3f + 2 * pp
+                fun byH(avail: Float): Float { var d = avail; while (d > 16f && unitH(d) > avail) d -= 1f; return d }
+                val d = minOf((iw - gap) / 2 - 2 * pp, byH(ih * 0.32f), 64f).coerceAtLeast(20f)
+                return Fit(Shape.TALL, d, num(d), 3, 3, (iw - gap) / 2, ih * 0.22f)
+            }
             val battery = kind != Kind.CONTROLS
             val rings = kind == Kind.BATTERY_RINGS
             val controls = kind != Kind.BATTERY_ONLY && !rings
@@ -800,6 +813,9 @@ open class QuickBudsWidget(private val kind: Kind) : AppWidgetProvider() {
                     if (inAnc) "ANC " + context.getString(current.short).take(1).uppercase() else "ANC",
                     context.getString(if (inAnc) current.name else R.string.anc_section), quick("anc"),
                     if (inAnc) context.getString(current.name) else "ANC")
+                "med", "high" -> Q(current.key == key, mode(key).icon,
+                    if (key == "med") "ANC On" else "ANC Max",
+                    if (key == "med") "ANC On" else "ANC Max", quick(key))
                 "trans", "adapt" -> Q(current.key == key, mode(key).icon, initials(mode(key).name),
                     context.getString(mode(key).name), quick(key))
                 "off" -> Q(current.key == "off", mode("off").icon, context.getString(R.string.anc_seg_off),
