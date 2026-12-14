@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 4x2 widget (AncWidgetProvider; 3x2 before 2026-09-27). No previewImage: a VECTOR there shows "Can't load widget" in some pickers (see git history).
-     Resizable: QuickBudsWidget.fit picks the layout for the size. updatePeriodMillis 0: the service pushes every change (AncWidgetProvider.refreshAll). -->
+<!-- Dedicated Buds Air 7 widget: battery and ANC controls together. Resizable; updatePeriodMillis 0 because the service pushes live state. -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:minWidth="250dp"
     android:minHeight="170dp"
