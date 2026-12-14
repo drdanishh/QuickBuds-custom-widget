@@ -52,7 +52,7 @@ object WidgetSettings {
     /** Feature buttons: key -> `0x0403` id. */
     val FEATURE_BUTTONS = mapOf("spatial" to Feature.SPATIAL_SOUND, "wind" to Feature.WIND_NOISE, "dual" to Feature.DUAL_DEVICE)
     /** Buttons a widget shows before its setup screen saves a choice. */
-    val DEFAULT_BUTTONS = listOf("anc", "trans", "adapt", "ll")
+    val DEFAULT_BUTTONS = listOf("off", "med", "high")
     /** Slots on the controls page. */
     const val MAX_BUTTONS = 4
 
@@ -221,7 +221,7 @@ object WidgetSettings {
         val ancCmd = RowRules.ANC in rows
         return when (key) {
             "anc" -> ancCmd && ancPicker(c).isNotEmpty()
-            "trans", "adapt" -> ancCmd && anc.supports(MODES.first { it.key == key }.store)
+            "trans", "adapt", "med", "high" -> ancCmd && anc.supports(MODES.first { it.key == key }.store)
             "off" -> ancCmd && !anc.isEmpty
             "cycle" -> ancCmd && ancPicker(c).isNotEmpty()
             "ll" -> RowRules.GAME in rows
