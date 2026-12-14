@@ -33,6 +33,8 @@ android {
     compileSdk = 37
 
     defaultConfig {
+        // Keep this fork installable alongside the upstream QuickBuds app.
+        applicationId = "com.drdanish.budsair7widget"
         minSdk = 26
         targetSdk = 37
 
