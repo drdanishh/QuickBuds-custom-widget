@@ -48,7 +48,7 @@ object WidgetSettings {
      * select a mode, "cycle" steps through the Noise cycle modes ([cycleNext]), "ll" toggles low latency,
      * a [FEATURE_BUTTONS] key toggles that `0x0403` switch.
      */
-    val BUTTONS = listOf("anc", "trans", "adapt", "off", "cycle", "ll", "spatial", "wind", "dual", "app")
+    val BUTTONS = listOf("off", "med", "high", "anc", "trans", "adapt", "cycle", "ll", "spatial", "wind", "dual", "app")
     /** Feature buttons: key -> `0x0403` id. */
     val FEATURE_BUTTONS = mapOf("spatial" to Feature.SPATIAL_SOUND, "wind" to Feature.WIND_NOISE, "dual" to Feature.DUAL_DEVICE)
     /** Buttons a widget shows before its setup screen saves a choice. */
