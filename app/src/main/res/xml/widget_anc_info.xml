@@ -3,14 +3,12 @@
      Resizable: QuickBudsWidget.fit picks the layout for the size. updatePeriodMillis 0: the service pushes every change (AncWidgetProvider.refreshAll). -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:minWidth="250dp"
-    android:minHeight="110dp"
+    android:minHeight="170dp"
     android:targetCellWidth="4"
-    android:targetCellHeight="2"
+    android:targetCellHeight="3"
     android:resizeMode="horizontal|vertical"
     android:minResizeWidth="110dp"
-    android:minResizeHeight="110dp"
+    android:minResizeHeight="150dp"
     android:updatePeriodMillis="0"
-    android:initialLayout="@layout/widget_pages_m"
-    android:configure="com.spizganed.quickbuds.widget.WidgetSetupActivity"
-    android:widgetFeatures="reconfigurable|configuration_optional"
+    android:initialLayout="@layout/widget_tall"
     android:widgetCategory="home_screen" />
