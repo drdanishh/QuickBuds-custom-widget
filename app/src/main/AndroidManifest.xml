@@ -365,66 +365,6 @@
                 android:resource="@xml/widget_anc_info" />
         </receiver>
 
-        <receiver
-            android:name=".widget.BatteryWidgetProvider"
-            android:exported="true"
-            android:label="@string/widget_pages_name">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/widget_battery_info" />
-        </receiver>
-
-        <receiver
-            android:name=".widget.BatteryOnlyWidgetProvider"
-            android:exported="true"
-            android:label="@string/widget_battery_name">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/widget_battery_only_info" />
-        </receiver>
-
-        <receiver
-            android:name=".widget.BatteryStripWidgetProvider"
-            android:exported="true"
-            android:label="@string/widget_strip_name">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/widget_strip_info" />
-        </receiver>
-
-        <receiver
-            android:name=".widget.ControlsWidgetProvider"
-            android:exported="true"
-            android:label="@string/widget_controls_name">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/widget_controls_info" />
-        </receiver>
-
-        <receiver
-            android:name=".widget.NoiseCycleWidgetProvider"
-            android:exported="true"
-            android:label="@string/widget_cycle_name">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/widget_cycle_info" />
-        </receiver>
-
         <!-- Exported: the launcher opens it when a widget is placed or reconfigured. -->
         <activity
             android:name=".widget.NoiseCycleActivity"
